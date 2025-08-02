@@ -1,0 +1,13 @@
+# Ignore :
+node_modules
+package-lock.json
+package.json
+modules/**/package.json
+modules/**/node_modules
+lerna.json
+packages/server/nodemon.json
+packages/server/build
+process.json
+server/lib
+tsconfig.json
+modules/**/seederData

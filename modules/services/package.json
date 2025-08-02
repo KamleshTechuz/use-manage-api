@@ -1,0 +1,17 @@
+{
+  "name": "@divorcex/services",
+  "version": "1.0.0",
+  "author": "Ashish <ashish@techuz.com>",
+  "private": true,
+  "dependencies": {
+    "@googlemaps/google-maps-services-js": "^3.3.16",
+    "bluebird": "^3.7.2",
+    "chalk": "^5.0.1",
+    "exceljs": "^4.3.0",
+    "lodash": "^4.17.21",
+    "promise": "^8.1.0"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.14.197"
+  }
+}

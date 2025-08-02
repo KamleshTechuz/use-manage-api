@@ -1,0 +1,56 @@
+name: Deployment PROD
+
+on: workflow_dispatch
+
+jobs:
+  Deploy:
+    name: Deploy to EC2
+    runs-on: ubuntu-latest
+    env:
+      AWS_INSTANCE_SG_ID: ${{ secrets.AWS_SG_ID_PROD }}
+    
+    steps:
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_PROD }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_KEY_PROD }}
+          aws-region: us-east-2
+      - name: Get IP Addresses
+        id: ip
+        uses: haythem/public-ip@v1.2
+      - name: Whitelist IP Addresses
+        run: |
+          aws ec2 authorize-security-group-ingress \
+            --group-id $AWS_INSTANCE_SG_ID \
+            --protocol tcp \
+            --port 22 \
+            --cidr ${{ steps.ip.outputs.ipv4 }}/32
+            
+      - uses: actions/checkout@v3 
+      - name: Build & Deploy
+        env:
+            PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY_PROD }}
+            HOSTNAME: ubuntu
+      
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key &&
+          ssh -o StrictHostKeyChecking=no -i private_key ubuntu@18.223.217.117 '
+
+              cd /opt/divorcex/DivorceX-API &&
+              git pull &&
+              export NVM_DIR=/home/ubuntu/.nvm &&
+              source /home/ubuntu/.nvm/nvm.sh &&
+              yarn install &&
+              yarn build &&
+              NODE_ENV=production yarn migrate &&
+              pm2 restart 0
+              '
+          
+      - name: Remove IP Addresses
+        run: |
+          aws ec2 revoke-security-group-ingress \
+            --group-id $AWS_INSTANCE_SG_ID \
+            --protocol tcp \
+            --port 22 \
+            --cidr ${{ steps.ip.outputs.ipv4 }}/32

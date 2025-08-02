@@ -1,0 +1,23 @@
+{
+  "name": "@divorcex/db",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Ashish <ashish@techuz.com>",
+  "dependencies": {
+    "knex": "^0.95.15",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.6.1",
+    "objection": "^3.0.0",
+    "objection-soft-delete": "^1.0.7"
+  },
+  "scripts": {
+    "make-migration": "knex migrate:make",
+    "make-seed": "knex seed:make",
+    "run-seed": "knex seed:run",
+    "migrate": "knex migrate:latest",
+    "rollback": "knex migrate:rollback",
+    "clear-db": "knex migrate:rollback --all",
+    "migrate:up": "knex migrate:up",
+    "migrate:down": "knex migrate:down"
+  }
+}

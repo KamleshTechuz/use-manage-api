@@ -1,0 +1,38 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "The main server of the app. the main server and it's configurations will stay inside this",
+  "author": "Ashish <ashish@techuz.com>",
+  "private": true,
+  "scripts": {
+    "watch": "webpack --watch --stats-error-details",
+    "build": "webpack",
+    "start": "tsc && node build/index.js"
+  },
+  "dependencies": {
+    "@divorcex/config": "1.0.0",
+    "@divorcex/controllers": "1.0.0",
+    "@divorcex/db": "1.0.0",
+    "@divorcex/logger": "1.0.0",
+    "@divorcex/mailer": "1.0.0",
+    "@divorcex/middlewares": "1.0.0",
+    "@divorcex/services": "1.0.0",
+    "@divorcex/tokens": "1.0.0",
+    "@divorcex/xacml": "1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^10.0.0",
+    "express": "^4.17.2",
+    "helmet": "^4.6.0",
+    "http": "^0.0.1-security",
+    "morgan": "^1.10.0",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.13",
+    "@types/morgan": "^1.9.4",
+    "babel-loader": "^9.1.3",
+    "clean-webpack-plugin": "^4.0.0",
+    "concurrently": "^7.6.0",
+    "nodemon": "^2.0.15"
+  }
+}
